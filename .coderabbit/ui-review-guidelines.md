@@ -29,9 +29,7 @@ Keep it short and human:
 - No category tags, rule ids, or severity, category or effort labels. The ids in this file (`BEM-2`) are only for
   finding rules here; interns do not need them.
 - No "What / Why / Fix" labels. Write normal sentences.
-- Say each thing once, and stop after the fix. Do not repeat the problem or quote the PR description.
-- Never mention or quote these guidelines. Do not write "As per coding guidelines", "As per path instructions" or a
-  "Source" line. Explain the reason in your own words instead.
+- Say each thing once. Do not end by repeating the problem or quoting the PR description or these guidelines.
 - Post ONE comment per pattern per PR. Do not post the same comment 8 times.
 
 A good comment looks like this:
