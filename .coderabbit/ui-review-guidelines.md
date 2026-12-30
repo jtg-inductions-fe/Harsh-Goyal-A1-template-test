@@ -63,7 +63,7 @@ A good comment looks like this:
 
 If a PR has more than ~25 findings, report the highest-impact ones first, in this order:
 broken behaviour/a11y → JS-MODULAR / SCSS-MODULAR → BEM/SCSS architecture → tokens/mixins → hygiene.
-Put the rest in the summary as a checklist.
+Leave the lowest-value ones out.
 
 ### Tone
 
@@ -444,26 +444,7 @@ than "spacing looks off":
 
 ---
 
-## Review summary format
-
-End every review with:
-
-```
-### Summary for <intern>
-Must fix before merge: <n>   Should fix: <n>   Nice to have: <n>
-
-| Area | Status |
-|---|---|
-| BEM naming | ✅ / ⚠️ <one line> |
-| SCSS modularity (standalone components, no overrides) | ... |
-| Mobile first & responsive | ... |
-| Tokens & mixins | ... |
-| JS modularity | ... |
-| Accessibility | ... |
-| Hygiene (template, no build CSS, cleanup) | ... |
-
-Unresolved from previous review: <list with links, or "none">
-```
+## Follow-up on replies
 
 When an intern replies "fixed", re-check that exact line. If it isn't fixed, say what is
 still left to change. Never reply just "Not done".
