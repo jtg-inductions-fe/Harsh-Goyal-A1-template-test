@@ -6,9 +6,8 @@
 
 language: en-US
 tone_instructions: >-
-  Senior buddy reviewing an intern. Every comment states What, Why (cite rule id like BEM-2),
-  and a concrete Fix in plain words, never code. One comment per pattern, list other places. Never post vague
-  comments like "check this" or "not done".
+  Friendly senior developer helping an intern. Short, human comments: what is wrong, what it causes, how to fix it
+  in plain words. Under 80 words. No code, rule ids, category tags or severity labels. Never vague.
 
 reviews:
   profile: assertive
@@ -16,7 +15,7 @@ reviews:
   high_level_summary_instructions: >-
     Summarise what UI sections or components this PR adds. Then add a "Summary for the intern" table with one row per
     area: BEM, SCSS modularity, mobile first, tokens and mixins, JS modularity, accessibility, hygiene. Judge each area from the
-    changed code and name the main problem with its file and rule id. Do not give finding counts.
+    changed code and name the main problem and its file in a few plain words. No rule ids or finding counts.
   poem: false
   in_progress_fortune: false
   sequence_diagrams: false
@@ -52,11 +51,10 @@ reviews:
   path_instructions:
     - path: "**/*"
       instructions: >-
-        Apply .coderabbit/ui-review-guidelines.md. Follow section 0 (comment format, what not to
-        comment on, priority order) strictly. Tag each comment with its category and rule id.
-        Group repeated occurrences of one pattern into a single comment with an "Also applies to" list.
-        Explain the fix in plain words only: no code snippets, diffs or committable suggestions, even where a
-        guideline shows an example.
+        Apply .coderabbit/ui-review-guidelines.md. Follow section 0 (comment style, what not to comment on, priority order)
+        strictly: a short title, the problem, then the fix, in plain sentences and under 80 words. Leave out category tags, rule
+        ids and severity labels. No code snippets, diffs or committable suggestions. Group repeated occurrences of one
+        pattern into a single comment and list the other places in one line.
 
     - path: "**/*.html"
       instructions: |
@@ -83,7 +81,7 @@ reviews:
       instructions: |
         Check in this order:
         0. SCSS-MODULAR (section 5a of the guidelines, highest priority). Ask: "If this card/button/badge appeared in
-           another section, could we reuse the markup with no new CSS?" Flag and use the section 5a template when:
+           another section, could we reuse the markup with no new CSS?" Flag, in the style of the section 5a example, when:
            - a generic component is styled as an element of a section (hero__card, hero__card__cta, pricing__button)
              instead of its own block (.card, .card__cta, .button) in its own partial under components/ (folder grouping inside components/
              is the intern's choice; never ask for atoms/molecules/organisms folders);
@@ -118,8 +116,8 @@ reviews:
       instructions: |
         Highest priority is JS-MODULAR (section 8 of the guidelines). For every interactive widget in this
         assignment (modal, carousel/slider, accordion, tabs, dropdown, hamburger menu, or any custom component) ask:
-        "If we needed a second one on the page, how much code would we copy?" Flag and explain with the template in
-        section 8 when:
+        "If we needed a second one on the page, how much code would we copy?" Flag, in the style of the section 8 example,
+        when:
           - widget logic lives inside a section file instead of its own module + SCSS component;
           - a component queries outside its root (document.querySelectorAll('.close-btn')) or knows about other
             components (a modal resetting the header menu);
@@ -132,8 +130,8 @@ reviews:
           - fetch/storage code is mixed with UI instead of a services/*.service.js module;
           - callers pass child nodes the component could find inside its own root;
           - module APIs are inconsistent (initModal vs createSlider) or export things nobody imports.
-        Always propose the concrete API: createX(rootEl, options) -> { open, close, destroy } (or a class), plus how the
-        existing caller would use it.
+        Describe the API to aim for in one plain sentence: a function that takes a root element and options and returns
+        open, close and destroy.
         Then check: aria-expanded is updated on every toggle; hidden content is made inert/hidden; menu closes on link
         click and Escape; state survives viewport resize (matchMedia change); classList.toggle instead of if/else add/remove;
         braces on every if; no duplicate side effects; unexplained reflow tricks get a comment; no console.log; JSDoc on
