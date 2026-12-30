@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# CodeRabbit settings for Assignment 1. The review rules are not in this file: they are kept in one
+# shared place (see knowledge_base below), so rule changes reach every repo without editing this file.
+
+language: en-US
+tone_instructions: >-
+  Senior buddy reviewing an intern. State what is wrong, why (cite the rule id, like BEM-2) and how to fix it
+  in plain words. Never include code, diffs or suggestions. One comment per pattern. No vague comments.
+
+reviews:
+  profile: assertive
+  high_level_summary: true
+  high_level_summary_instructions: >-
+    Summarise what UI sections or components this PR adds. Then add a "Summary for the intern" table with one row per
+    area: BEM, SCSS modularity, mobile first, tokens and mixins, JS modularity, accessibility, hygiene. Judge each area from the
+    changed code and name the main problem with its file and rule id. Do not give finding counts.
+  poem: false
+  in_progress_fortune: false
+  sequence_diagrams: false
+  review_status: true
+  collapse_walkthrough: true
+  # Shows whether the shared rules were loaded: Review details > Additional context used.
+  review_details: true
+
+  # Interns write the fix themselves: no ready-made AI prompts and no autofix.
+  enable_prompt_for_ai_agents: false
+  finishing_touches:
+    autofix:
+      enabled: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    # Interns stack PRs. Without this, PRs that do not target the default branch are skipped.
+    base_branches: [".*"]
+    # Interns push many small fix commits. Do not pause after 5 reviewed commits.
+    auto_pause_after_reviewed_commits: 0
+
+  path_filters:
+    - "!**/node_modules/**"
+    - "!dist/**"
+    - "!**/*.min.css"
+    - "!**/*.min.js"
+    - "!package-lock.json"
+    - "!yarn.lock"
+    - "!**/*.{png,jpg,jpeg,webp,svg,ico,woff,woff2,ttf,eot,otf}"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: >-
+        Apply the shared UI review guidelines. Start each comment with its category tag and rule id. Group repeated
+        occurrences of one pattern into a single comment with an "Also applies to" list. Explain the fix in plain words
+        only: no code snippets, diffs or committable suggestions, even where a guideline shows an example.
+
+    - path: "**/*.js"
+      instructions: |
+        Assignment 1 features, when the PR contains them:
+        - deals are fetched from the Gist endpoint only once, with async/await;
+        - the Spin & Win wheel picks 4 unique deals and skips deals already won;
+        - won deals are stored and sorted by validity date;
+        - dynamic lists (e.g. Copy Code buttons) use event delegation.
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "Starts with the story id in square brackets, e.g. '[AJ_A1_01]: Complete header section'."
+    description:
+      mode: warning
+    custom_checks:
+      - name: "PR template filled"
+        mode: warning
+        uses_linked_issues: false
+        instructions: >-
+          Pass if the PR description contains Description, Testing Steps, Screenshots and Required Checklist sections,
+          none of them still contains a "[TODO:" placeholder, and (when any .html or .scss file changed) at least one
+          image or screenshot link is present. Otherwise fail and name the missing parts.
+      - name: "No compiled CSS committed"
+        mode: error
+        uses_linked_issues: false
+        instructions: >-
+          Fail if the PR adds or modifies any .css file under src/ (other than files inside a vendors/ folder) while .scss
+          files exist in the repo, or if index.html links a .css file under src/css/. Pass otherwise.
+      - name: "Reusable JS widgets"
+        mode: warning
+        uses_linked_issues: false
+        instructions: >-
+          For every JS file changed in this PR that implements an interactive widget (modal, carousel/slider, accordion, tabs,
+          dropdown, hamburger menu or any custom component): pass only if that widget is exported from its own module as a factory function or class that takes
+          a root element (or id) and options/callbacks, queries elements only inside that root, and does not reference
+          elements or state belonging to another widget or section. Fail and name each widget that is coupled to a section
+          or to another widget. Pass if no such widget code changed.
+      - name: "Standalone SCSS components"
+        mode: error
+        uses_linked_issues: false
+        instructions: >-
+          For every .scss and .html file changed in this PR: fail if (a) a generic UI component (button, card, badge, tag,
+          icon, avatar, heading, form field, list item) is styled through a section-scoped class such as hero__card,
+          hero__card__cta or footer__button instead of its own block (card, card__cta, button) defined under
+          components/; or (b) any selector outside a component's own partial changes that component's padding, color,
+          background, font, border, border-radius, box-shadow, height or gap, whether by descendant selector
+          (.section .button), by a mix class (.section__button on an element that also has class button), or with
+          !important. Name each offending selector and the variant to create (e.g. button--lg). Pass otherwise.
+      - name: "Hidden UI not keyboard reachable"
+        mode: warning
+        uses_linked_issues: false
+        instructions: >-
+          For every collapsible or overlay UI changed in this PR (mobile nav menu, accordion panel, modal, drawer): pass only
+          if its closed state uses the hidden attribute, inert, display:none or visibility:hidden (not only transform,
+          max-height:0, opacity:0 or off-screen positioning), and its toggle button updates aria-expanded. Fail and name the element.
+
+  tools:
+    eslint:
+      enabled: true
+    stylelint:
+      enabled: true
+    htmlhint:
+      enabled: true
+    markdownlint:
+      enabled: false
+    languagetool:
+      enabled: false
+
+chat:
+  auto_reply: false
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      # Read from that repo's default branch at review time. Keep the files/applyTo form.
+      - files: "induction-management-system:coderabbit-ui-review/.coderabbit/ui-review-guidelines.md"
+        applyTo: "**/*"
+  learnings:
+    scope: auto
