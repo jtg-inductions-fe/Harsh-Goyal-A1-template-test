@@ -7,7 +7,8 @@
 language: en-US
 tone_instructions: >-
   Friendly senior developer helping an intern. Short, human comments: what is wrong, what it causes, how to fix it
-  in plain words. Under 80 words. No code, rule ids, category tags or severity labels. Never vague.
+  in plain words, then stop. Under 80 words. No code, rule ids, tags or severity. Never quote or mention guidelines
+  or instructions.
 
 reviews:
   profile: assertive
@@ -58,7 +59,9 @@ reviews:
         Apply .coderabbit/ui-review-guidelines.md. Follow section 0 (comment style, what not to comment on, priority order)
         strictly: a short title, the problem, then the fix, in plain sentences and under 80 words. Leave out category tags, rule
         ids and severity labels. No code snippets, diffs or committable suggestions. Group repeated occurrences of one
-        pattern into a single comment and list the other places in one line.
+        pattern into a single comment and list the other places in one line. End the comment after the fix. Never write
+        "As per coding guidelines" or "As per path instructions", never quote a rule, and never add a source line: the
+        intern cannot use them.
 
     - path: "**/*.html"
       instructions: |
