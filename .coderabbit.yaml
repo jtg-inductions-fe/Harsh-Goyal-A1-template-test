@@ -11,11 +11,15 @@ tone_instructions: >-
 
 reviews:
   profile: assertive
-  high_level_summary: true
-  high_level_summary_instructions: >-
-    Summarise what UI sections or components this PR adds. Then add a "Summary for the intern" table with one row per
-    area: BEM, SCSS modularity, mobile first, tokens and mixins, JS modularity, accessibility, hygiene. Judge each area from the
-    changed code and name the main problem and its file in a few plain words. No rule ids or finding counts.
+  # Interns only need the review comments, so the PR summary and the walkthrough extras are off.
+  high_level_summary: false
+  changed_files_summary: false
+  estimate_code_review_effort: false
+  assess_linked_issues: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
   poem: false
   in_progress_fortune: false
   sequence_diagrams: false
