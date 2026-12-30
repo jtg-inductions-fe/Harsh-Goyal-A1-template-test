@@ -15,27 +15,43 @@ whatever sections and widgets this assignment actually has.
 
 ## 0. How to write a comment (most important section)
 
-Every comment MUST have these four parts. A comment that cannot fill them is not worth posting.
+Write like a friendly senior developer leaving a quick note for a teammate. Each comment has:
 
-1. **What**: the exact problem, naming the selector, class, function or attribute.
-2. **Why**: the rule it breaks (cite the section below, e.g. `[BEM-2]`) or the bug it causes for a user.
-3. **Fix**: a concrete change, ideally a committable suggestion or a short snippet.
-4. **Also applies to**: other files and lines with the same problem. Post ONE comment per pattern
-   per PR and list the other places. Do not post the same comment 8 times.
+1. **Title**: one short sentence saying what to change.
+2. **Problem**: what is wrong and what it causes, in one to three short sentences. Name the selector, class,
+   function or attribute.
+3. **Fix**: what to do about it, in one or two plain sentences. No code snippets, diffs or suggestions.
+4. **Other places**, only if there are any: one line listing the other files and lines with the same problem.
 
-Prefix the comment with a category tag: `[BEM]`, `[SCSS-MODULAR]`, `[SCSS-ARCH]`, `[TOKENS]`, `[MIXINS]`,
-`[MOBILE-FIRST]`, `[HTML]`, `[A11Y]`, `[JS-MODULAR]`, `[JS]`, `[DOCS]`, `[HYGIENE]`, `[DESIGN]`.
+Keep it short and human:
+
+- Aim for under 80 words. If a sentence does not help the intern fix the problem, leave it out.
+- No category tags, rule ids, or severity, category or effort labels. The ids in this file (`BEM-2`) are only for
+  finding rules here; interns do not need them.
+- No "What / Why / Fix" labels. Write normal sentences.
+- Say each thing once. Do not end by repeating the problem or quoting the PR description or these guidelines.
+- Post ONE comment per pattern per PR. Do not post the same comment 8 times.
+
+A good comment looks like this:
+
+> **Let the profile card grow with its text.**
+>
+> The card has a fixed height of 180px, so a longer name or bio runs over the bottom edge and covers the row below. It
+> gets worse when someone zooms in or uses a larger font size.
+>
+> Use a minimum height instead and let the padding create the space. The card will then stretch to fit whatever text it
+> holds.
 
 ### Never post comments like these (vague feedback)
 
 | Vague (do not write) | Specific (write this instead) |
 |---|---|
 | "Please check this" | "`.button` puts `padding` on a full-width wrapper, so the empty space around the label shows `cursor: pointer`. Move the padding onto the button itself and make it `width: fit-content`." |
-| "Why this?" / "Is this needed?" | "`.feature__inner` only repeats the `display:flex; gap` already on `.feature__container`. Delete it and put the children directly in the container. [SCSS-6]" |
-| "Not done" / "Not fixed" | "Still open from the last review: the font `src: url(\"../../../assets/fonts/...\")` is hard-coded. Add a font-path variable in `_variables.scss` and use it here. [TOKENS-1]" |
-| "spacing looks off" / "inconsistent ui" | "`.card` has `gap: 1.6rem` and `padding: 2rem`. Please compare with the Figma spacing for this section; card gaps in the design are usually multiples of 8px. [DESIGN-1]" |
-| "Use variables" | "`#e5e7eb` and `#f4436c` are raw hex values. Add them to `abstracts/_variables.scss` as color-name tokens (e.g. `$gainsboro`, `$radical-red`) and reference those. [TOKENS-1]" |
-| "Make it reusable" | Use the JS-MODULAR template in section 8, showing the component API (constructor/factory + options + callbacks). |
+| "Why this?" / "Is this needed?" | "`.feature__inner` only repeats the `display:flex; gap` already on `.feature__container`. Delete it and put the children directly in the container." |
+| "Not done" / "Not fixed" | "Still open from the last review: the font `src: url(\"../../../assets/fonts/...\")` is hard-coded. Add a font-path variable in `_variables.scss` and use it here." |
+| "spacing looks off" / "inconsistent ui" | "`.card` has `gap: 1.6rem` and `padding: 2rem`. Please compare with the Figma spacing for this section; card gaps in the design are usually multiples of 8px." |
+| "Use variables" | "`#e5e7eb` and `#f4436c` are raw hex values. Add them to `abstracts/_variables.scss` as color-name tokens (e.g. `$gainsboro`, `$radical-red`) and reference those." |
+| "Make it reusable" | "A second modal would need all of this copied. Move it into its own module that takes a root element and options, and let the page pass in what should happen on close." |
 
 ### Do NOT spend comments on (low value for this programme)
 
@@ -246,45 +262,15 @@ sub-folders. Do not ask for atoms/molecules/organisms folders. What matters:
   (`$spacing-xs … $spacing-xl`) so variants stay consistent. Flag one-off values that exist only to
   match one section.
 
-Comment template for these findings:
+Example comment:
 
-```
-[SCSS-MODULAR] Card styles are tied to the hero section
-
-What: `.hero__card`, `.hero__card__cta` and `.hero__card-title` define the card's padding, radius,
-shadow and CTA styles inside `layout/_hero.scss`, and `.hero .button { padding: 1.2rem 3.2rem; }`
-overrides the shared button.
-Why: the same card in any other section would need all these styles copied. The button override
-means `.button` looks different depending on where it is placed. (SCSS-MODULAR-1, -2, -3)
-Fix:
-  // components/_card.scss
-  .card {
-    padding: $spacing-lg;
-    border-radius: $radius-md;
-    box-shadow: $shadow-card;
-
-    &__title { @include font-style($font-size-lg, $line-height-tight, $black); }
-    &__cta { align-self: flex-start; }
-    &--compact { padding: $spacing-md; }
-  }
-
-  // components/_button.scss
-  .button {
-    // ...base
-    &--lg { padding: $spacing-sm $spacing-lg; }
-  }
-
-  <!-- index.html -->
-  <article class="card">
-    <h3 class="card__title">…</h3>
-    <a class="button button--primary button--lg card__cta" href="#…">…</a>
-  </article>
-
-  // layout/_hero.scss: arrangement only
-  .hero__cards { @include flex(column, flex-start, stretch, $spacing-md); }
-
-Also applies to: <list the other section partials that restyle cards/buttons/headings>.
-```
+> **Make the card its own component instead of part of the hero.**
+>
+> The card's padding, radius, shadow and link styles all live under `.hero__card`, so using the same card in another
+> section means copying them. `.hero .button` also changes the shared button, so it looks different here than elsewhere.
+>
+> Move the card into its own partial in `components/` with its own class, and add a large variant to the button file for
+> the bigger size. The hero file should only arrange them.
 
 ## 6. SCSS practice `[SCSS]` and `[MOBILE-FIRST]`
 
@@ -366,7 +352,7 @@ factory again with a different root element and options". This applies to whatev
 assignment has: modal, carousel/slider, accordion, tabs, dropdown, hamburger menu, toast, tooltip,
 form validation, counters, filters, games or any custom interactive component.
 
-Flag, and explain with the template below, whenever:
+Flag, and explain in the style of the example below, whenever:
 
 - JS-MODULAR-1: **A reusable widget is coupled to one section.** Each widget is its own module
   (`components/modal.js`, `components/accordion.js`) with its own SCSS component, not code inside
@@ -398,39 +384,15 @@ Flag, and explain with the template below, whenever:
 - JS-MODULAR-10: **Config is hard-coded.** Text, items, durations and selectors a second instance
   would need to change are options with sensible defaults, not constants inside the module.
 
-Comment template for these findings:
+Example comment:
 
-```
-[JS-MODULAR] <Widget> is coupled to <section / other component>
-
-What: `<section>.js` builds the modal (open/close/overlay/close button) inline, queries
-`.close-btn` across the whole document, and resets the header menu inside closeModal().
-Why: a second modal would need all of this copied, closing one modal wires up every modal's
-buttons, and the modal breaks if the header markup changes. (JS-MODULAR-1, -2, -4)
-Fix: move it to `src/scripts/components/modal.js`:
-
-  /**
-   * Creates a modal controller for a <dialog> element.
-   * @param {HTMLDialogElement} root
-   * @param {{ onOpen?: () => void, onClose?: () => void }} [options]
-   * @returns {{ open: () => void, close: () => void }}
-   */
-  export function createModal(root, { onOpen, onClose } = {}) {
-    const open = () => { root.showModal(); onOpen?.(); };
-    const close = () => root.close();
-    root.querySelectorAll('[data-modal-close]').forEach((btn) => btn.addEventListener('click', close));
-    root.addEventListener('close', () => onClose?.());
-    return { open, close };
-  }
-
-  // <section>.js
-  const infoModal = createModal(document.getElementById('js-info-modal'), {
-    onClose: () => closeMenu(),
-  });
-
-Move the modal styles to `components/_modal.scss` as `.modal`, `.modal__close`, `.modal__content`.
-Also applies to: <list the other widgets in this PR with the same coupling>.
-```
+> **Move the modal into its own reusable module.**
+>
+> The open, close and overlay logic sits inside the section file and looks up `.close-btn` across the whole page. A second
+> modal would need all of it copied, and closing one would also trigger the other's buttons.
+>
+> Put it in its own file as a function that takes the modal's root element and options such as an on-close callback, and
+> only look for elements inside that root. The section then just creates it.
 
 ## 9. JavaScript correctness & style `[JS]`
 
@@ -503,5 +465,5 @@ Must fix before merge: <n>   Should fix: <n>   Nice to have: <n>
 Unresolved from previous review: <list with links, or "none">
 ```
 
-When an intern replies "fixed", re-check that exact line. If it isn't fixed, quote the remaining
-code and the rule. Never reply just "Not done".
+When an intern replies "fixed", re-check that exact line. If it isn't fixed, say what is
+still left to change. Never reply just "Not done".
